@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --color-orris-ivory: #FAF8F4;
+  --color-orris-stone: #EFEAE0;
+  --color-orris-white: #FFFFFF;
+  --color-orris-noir: #12100E;
+  --color-orris-taupe: #635C54;
+  --color-orris-bronze: #7A522B;
+  --color-orris-gold: #D4AF72;
+  --color-orris-cypress: #1F352B;
+  --color-orris-rule: #DDD6CA;
+}
+
+:root {
+  --orris-ivory: #FAF8F4;
+  --orris-stone: #EFEAE0;
+  --orris-white: #FFFFFF;
+  --orris-noir: #12100E;
+  --orris-taupe: #635C54;
+  --orris-bronze: #7A522B;
+  --orris-gold: #D4AF72;
+  --orris-cypress: #1F352B;
+  --orris-rule: #DDD6CA;
+}
+
+html {
+  background-color: var(--orris-ivory);
+  color: var(--orris-noir);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--orris-ivory);
+  color: var(--orris-noir);
+  font-family: "Jost", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, blockquote {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.orris-shell {
+  width: 100%;
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .orris-shell {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .orris-shell {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+.orris-focus:focus-visible {
+  outline: 2px solid var(--orris-noir);
+  outline-offset: 2px;
+}
+
+.orris-focus-light:focus-visible {
+  outline: 2px solid var(--orris-gold);
+  outline-offset: 2px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slow ambient dial rotation */
+@keyframes orris-slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orris-slow-spin {
+  animation: orris-slow-spin 64s linear infinite;
+}
+
+/* ORRIS Maison Noir Splash: crest fade-scale + per-letter masked vertical rise */
+.orris-splash-crest {
+  animation: orris-crest-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes orris-crest-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.orris-splash-letter {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  animation: orris-splash-letter-rise 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+@keyframes orris-splash-letter-rise {
+  0% {
+    transform: translate3d(0, 112%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.orris-splash-rule {
+  transform-origin: center;
+  animation: orris-splash-rule-draw 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  will-change: transform;
+}
+
+@keyframes orris-splash-rule-draw {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.orris-splash-origin {
+  animation: orris-splash-origin-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.20s both;
+  will-change: transform, opacity;
+}
+
+@keyframes orris-splash-origin-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Overflow-masked baseline curtain reveal tuned for high-contrast Didone serifs */
+.orris-rise-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.04em 0.12em 0.22em;
+  margin: -0.04em -0.12em -0.22em;
+}
+
+.orris-rise-word {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
+  will-change: transform;
+}
+
+.orris-rise-ready .orris-rise-word {
+  animation: orris-rise-curtain 0.64s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes orris-rise-curtain {
+  0% {
+    transform: translate3d(0, 112%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.orris-prose-init {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  will-change: transform, opacity;
+}
+
+.orris-prose-in {
+  animation: orris-prose-reveal 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes orris-prose-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orris-slow-spin,
+  .orris-splash-crest,
+  .orris-splash-letter,
+  .orris-splash-rule,
+  .orris-splash-origin,
+  .orris-rise-word,
+  .orris-prose-init {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
